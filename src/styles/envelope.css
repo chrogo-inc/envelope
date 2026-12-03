@@ -1,0 +1,148 @@
+/*
+ * 封筒宛名印刷 – 表示・印刷スタイル
+ * 元実装（misohena/js_envelope_print）の <style> をそのまま流用。
+ */
+
+.envelope {
+  margin: auto;
+  box-sizing: border-box;
+  position: relative;
+
+  font-family: HG正楷書体-PRO, serif;
+  text-align: center;
+}
+.pcn { /* Post Code Number */
+  border: 1px solid red;
+  box-sizing: border-box;
+  font-family: OCRB;
+}
+
+/* Front */
+.envelope-to > .postcode {
+  font-size: 7mm;
+  position: absolute;
+  right: 8mm;
+  top: 13mm; /*12mm*/
+}
+.envelope-to > .postcode > .pcn {
+  width: 5.7mm;
+  height: 8mm;
+  line-height: 8mm;
+  display: inline-block;
+  text-align: center;
+  margin-right: 1.3mm;
+}
+.envelope-to > .postcode > .pcn:nth-child(3) {
+  margin-right: 1.9mm;
+}
+.envelope-to > .postcode > .pcn:nth-child(n+4) {
+  margin-right: 1.1mm;
+}
+
+.envelope-to > .address {
+  font-size: 26pt;
+  writing-mode: vertical-rl;
+  position: absolute;
+  right: 8mm;
+  top: 35mm;
+  text-align: end;
+}
+.envelope-to > .name {
+  font-size: 38pt;
+  writing-mode: vertical-rl;
+  text-align: start;
+
+  margin-top: 50mm;
+  display: inline-block;
+  vertical-align: middle;
+
+  letter-spacing: 0.25em;
+}
+.envelope-to > .name > .name-org {
+  letter-spacing: normal;
+  font-size: 20pt;
+  display: block;
+  margin-left: 10pt;
+  margin-right: -10pt;
+}
+.envelope-to > .name > .name-title {
+  letter-spacing: normal;
+  font-size: 14pt;
+  margin-bottom: 1em;
+}
+
+/* Back */
+#from {
+  position: absolute;
+  left: 10mm;
+  bottom: 20mm;
+}
+#from-postcode {
+  text-align: right;
+}
+#from-wo-postcode {
+  text-align: end;
+  writing-mode: vertical-rl;
+}
+#from-address {
+  font-size: 16pt;
+}
+#from-name {
+  margin-right: 3mm;
+  display: inline-block;
+  text-align: start;
+  font-size: 24pt;
+}
+#from-name > .name-org {
+  font-size: 14pt;
+  display: block;
+}
+#from-name > .name-title {
+  font-size: 12pt;
+  margin-bottom: 1em;
+}
+/* postcode number */
+.envelope-from > .postcode > .pcn {
+  width: 3mm;
+  height: 4mm;
+  line-height: 4mm;
+  display: inline-block;
+  text-align: center;
+  margin-right: 0.5mm;
+}
+.envelope-from > .postcode > .pcn:nth-child(3) {
+  margin-right: 0.75mm;
+}
+
+/* tate cyuu yoko */
+.tcy {
+  text-combine-upright: all;
+}
+
+/* for Screen */
+@media screen {
+  .input {
+    float: left;
+  }
+  .envelope {
+    float: left;
+    border: 1px solid;
+  }
+}
+/* for Printing */
+@media print {
+  html { margin: 0; padding: 0; }
+  body { margin: 0; padding: 0; }
+  .input { display: none; }
+  .envelope {
+    float: none;
+    border: none;
+    break-after: always;
+  }
+  .pcn {
+    border: none;
+  }
+}
+@page {
+  margin: 0;
+}

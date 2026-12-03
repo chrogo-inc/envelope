@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/envelope.css';
+---
+
+<Base>
+  <div class="input">
+    <ul>
+      <li>※Chrome推奨(マージンの関係)</li>
+      <li>※定形外の郵便番号位置には未対応</li>
+      <li>※既定は長形3号(120x235mm)。プリンターの用紙設定を合わせてください</li>
+    </ul>
+    <h3>用紙</h3>
+    <form name="paper">
+      <select name="size"></select>
+      <p>※プリンターの用紙サイズ設定と合わせてください</p>
+    </form>
+    <h3>宛先</h3>
+    <form name="to">
+      <table>
+        <tr><td>郵便番号</td><td><input name="postcode" type="text" placeholder="1112222" /></td></tr>
+        <tr><td>住所</td><td><textarea name="address" rows="2" cols="40"></textarea></td></tr>
+        <tr><td>名前(組織)</td><td><textarea name="nameOrg" rows="2" cols="40"></textarea></td></tr>
+        <tr><td>名前(肩書)</td><td><textarea name="nameTitle" rows="2" cols="40"></textarea></td></tr>
+        <tr><td>名前</td><td><textarea name="name" rows="2" cols="40"></textarea></td></tr>
+      </table>
+    </form>
+    <h3>送り主</h3>
+    <form name="from">
+      <table>
+        <tr><td>郵便番号</td><td><input name="postcode" type="text" placeholder="1112222" /></td></tr>
+        <tr><td>住所</td><td><textarea name="address" rows="2" cols="40"></textarea></td></tr>
+        <tr><td>名前(組織)</td><td><textarea name="nameOrg" rows="2" cols="40"></textarea></td></tr>
+        <tr><td>名前(肩書)</td><td><textarea name="nameTitle" rows="2" cols="40"></textarea></td></tr>
+        <tr><td>名前</td><td><textarea name="name" rows="2" cols="40"></textarea></td></tr>
+      </table>
+    </form>
+    <input type="button" value="印刷" onclick="printEnvelope();" />
+    <input type="button" value="プリセットに戻す" onclick="applyPreset();" />
+    <input type="button" value="この内容のURLを作る" onclick="showShareUrl();" />
+    <p><textarea id="share-url" rows="3" cols="40" style="display:none"></textarea><span></span></p>
+  </div>
+  <div class="envelope envelope-to">
+    <div id="to-postcode" class="postcode"></div>
+    <div id="to-address" class="address"></div>
+    <div id="to-name" class="name"></div>
+  </div>
+  <div class="envelope envelope-from">
+    <div id="from">
+      <div id="from-postcode" class="postcode"></div>
+      <div id="from-wo-postcode">
+        <div id="from-address" class="address"></div>
+        <div id="from-name" class="name"></div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/envelope.js';
+</script>
